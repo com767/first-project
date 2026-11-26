@@ -1,0 +1,24 @@
+# Local weights inference extra (0.7.2) - install ONLY where the model runs.
+#
+# torch is normally installed FIRST and explicitly by scripts/install.sh /
+# scripts\install.bat / the Dockerfile (CPU build or CUDA build via --cpu/--cuda,
+# verified with scripts/check_torch.py). Those installers pin torch==2.6.0 - the
+# newest release published on the official cu124 wheel index, available for
+# Python 3.11/3.12/3.13 on Windows and Linux for BOTH build families.
+# When installing manually, pick the build yourself:
+#   CPU:  pip install "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
+#   CUDA: pip install "torch==2.6.0" --index-url https://download.pytorch.org/whl/cu124
+#         (any NVIDIA driver >= 525 works via CUDA 12.x minor-version compatibility)
+# then install this file (a torch>=2.4 that is already present is kept, so the
+# chosen build is never replaced by a conflicting one):
+#   pip install -r requirements-local-model.txt
+#
+# Compatibility (official docs): BitsAndBytes needs PyTorch 2.4+, Python 3.10+,
+# CUDA 11.8+ and compute capability 6.0+ (LLM.int8 needs 7.5+, e.g. T4; NF4 6.0+).
+# transformers>=4.46 and accelerate>=1.0 both support torch 2.6.
+torch>=2.4
+transformers>=4.46
+accelerate>=1.0
+safetensors>=0.4
+sentencepiece>=0.2
+bitsandbytes>=0.44

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qwen Studio — Coding Agent</title>
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">Q</div>
+    <div class="brand-name">Qwen <span>Studio</span></div>
+    <div class="topbar-right"><button id="model-manager-button" class="model-button" type="button" title="Manage the local model: download, verify, path, delete">Model</button><span id="model-status-pill" class="model-pill" hidden></span><span id="connection-dot" class="dot"></span><span id="connection-label">Checking API</span><span id="usage-pill" class="usage-pill" hidden></span></div>
+  </header>
+  <div id="proxy-warning-banner" class="proxy-warning-banner" role="alert" hidden>
+    Reverse-proxy headers may not be trusted. Check <code>FORWARDED_ALLOW_IPS</code> and
+    <code>APP_NET_GATEWAY</code>; client IP rate limits may be inaccurate.
+  </div>
+
+  <main class="shell" id="shell">
+    <aside class="sidebar">
+      <div class="section-heading"><span>Projects</span><button id="new-project" class="icon-button" title="New project">＋</button></div>
+      <div id="projects-list" class="projects-list"><div class="muted small">Loading projects…</div></div>
+      <div class="section-heading deployment-heading"><span>Deployments</span><button id="refresh-deployments" class="tiny-button" type="button">Refresh</button></div>
+      <div id="deployments-list" class="deployments-list"><div class="muted small">No deployments yet.</div></div>
+      <div class="sidebar-note">Single-user local workspace · projects stored on this machine. Published sites are public.</div>
+    </aside>
+
+    <section class="workspace">
+      <div class="project-header">
+        <div><div class="eyebrow">CURRENT PROJECT</div><h1 id="project-name">Select a project</h1><p id="project-description" class="muted">Create a project to start building.</p></div>
+        <div class="project-actions"><button id="sandbox-check" class="secondary-button" disabled>Run check</button><button id="start-preview" class="secondary-button" disabled>Launch app</button><button id="stop-preview" class="secondary-button" disabled>Stop app</button><button id="publish-project" class="secondary-button" disabled>Publish site</button><button id="delete-project" class="danger-button" disabled>Delete project</button><button id="refresh-preview" class="secondary-button" disabled>↻ Refresh preview</button></div>
+      </div>
+
+      <div class="workbench">
+        <section class="panel files-panel">
+          <div class="panel-heading"><span>Explorer</span><button id="refresh-files" class="tiny-button" disabled>Refresh</button></div>
+          <div id="file-list" class="file-list"><div class="empty-state">Your project files will appear here.</div></div>
+          <div class="editor-wrap">
+            <div class="panel-heading editor-heading"><span id="editor-title">Editor</span><button id="save-file" class="tiny-button primary" disabled>Save</button></div>
+            <textarea id="file-editor" spellcheck="false" placeholder="Select a text file to edit…" disabled></textarea>
+            <div id="editor-status" class="muted tiny">No file selected</div>
+          </div>
+          <div class="terminal-wrap">
+            <div class="panel-heading editor-heading"><span>Terminal</span><span class="terminal-controls"><select id="terminal-command" class="terminal-select" disabled aria-label="Sandbox command"><option value="auto">auto-detect</option><option value="python_compile">python_compile</option><option value="pytest">pytest</option><option value="npm_test">npm test</option><option value="npm_build">npm build</option></select><button id="terminal-run" class="tiny-button primary" disabled>Run</button></span></div>
+            <pre id="terminal-output" class="terminal-output">Sandbox exec log. Pick a command and press Run — commands execute inside the isolated project sandbox (whitelisted commands only, no arbitrary shell).</pre>
+            <div id="terminal-status" class="muted tiny">No sandbox command run yet.</div>
+          </div>
+        </section>
+
+        <section class="panel chat-panel">
+          <div class="panel-heading"><span>AI Builder</span><span id="chat-model-pill" class="model-pill">Qwen Coder</span></div>
+          <div id="chat-messages" class="chat-messages">
+            <div class="welcome-card"><div class="welcome-icon">✳</div><h2>What are we building?</h2><p>Describe an app, website, feature, or bug. The agent can inspect and edit files in the active project.</p></div>
+          </div>
+          <form id="chat-form" class="chat-form">
+            <textarea id="chat-input" rows="2" placeholder="Describe what you want to build…" disabled></textarea>
+            <div class="chat-form-bottom"><span class="muted tiny">Review generated code before deploying.</span><button id="send-button" class="send-button" type="submit" disabled>Send ↑</button></div>
+          </form>
+        </section>
+
+        <section class="panel preview-panel">
+          <div class="panel-heading"><span>Preview</span><span id="preview-status" class="muted tiny">No project</span></div>
+          <div class="preview-frame-wrap"><div id="preview-empty" class="empty-state">Create or select a project to preview it.</div><iframe id="preview-frame" title="Project preview" sandbox="allow-scripts allow-same-origin" hidden></iframe></div>
+          <div class="preview-footer"><span class="muted tiny">Sandboxed browser frame · static preview</span><button id="open-preview" class="tiny-button" disabled>Open preview ↗</button></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="new-project-dialog">
+    <form id="new-project-form" method="dialog" class="dialog-form">
+      <div class="dialog-title-row"><h2>New project</h2><button type="button" id="close-dialog" class="icon-button">×</button></div>
+      <label>Project name<input id="new-project-name" maxlength="80" required placeholder="My first app"></label>
+      <label>Description <span class="muted">(optional)</span><input id="new-project-description" maxlength="500" placeholder="What will this project do?"></label>
+      <button class="send-button full" type="submit">Create project</button>
+    </form>
+  </dialog>
+
+  <dialog id="model-dialog">
+    <div class="dialog-form model-dialog-form">
+      <div class="dialog-title-row"><h2>Local model</h2><button type="button" id="close-model-dialog" class="icon-button">×</button></div>
+      <div class="model-card">
+        <div class="model-card-row"><span class="muted small">Status</span><span id="model-state-badge" class="model-badge model-badge-idle">Checking…</span></div>
+        <div class="model-card-row"><span class="muted small">Repository</span><span id="model-repo" class="mono">—</span></div>
+        <div class="model-card-row"><span class="muted small">Folder</span><span id="model-path" class="mono">—</span></div>
+        <div class="model-card-row"><span class="muted small">Size on disk</span><span id="model-size">—</span></div>
+        <div class="model-card-row"><span class="muted small">Free disk space</span><span id="model-disk">—</span></div>
+        <div class="model-card-row"><span class="muted small">Repository size</span><span id="model-remote-size">—</span></div>
+        <div class="model-card-row"><span class="muted small">Engine</span><span id="model-engine">—</span></div>
+      </div>
+      <div id="model-progress" class="model-progress" hidden>
+        <div class="progress-bar"><div id="model-progress-fill" class="progress-fill"></div></div>
+        <div class="model-progress-meta"><span id="model-progress-percent">0%</span><span id="model-progress-speed"></span><span id="model-progress-remaining"></span><span id="model-progress-eta"></span></div>
+        <div id="model-progress-file" class="muted tiny"></div>
+      </div>
+      <div id="model-message" class="model-message" hidden></div>
+      <div class="model-actions">
+        <button id="model-download" class="send-button" type="button">Download model</button>
+        <button id="model-cancel" class="secondary-button" type="button" hidden>Pause</button>
+        <button id="model-verify" class="secondary-button" type="button">Verify files</button>
+      </div>
+      <label class="model-path-label">Use an existing checkpoint folder instead (optional)
+        <input id="model-existing-path" spellcheck="false" placeholder="e.g. /home/me/models/Qwen2.5-Coder-14B-Instruct or D:\\models\\Qwen2.5-Coder-14B-Instruct">
+      </label>
+      <div class="model-actions">
+        <button id="model-save-path" class="secondary-button" type="button">Use this folder</button>
+        <button id="model-delete" class="danger-button" type="button">Delete model files</button>
+      </div>
+      <div class="muted tiny model-footnote">Download is user-triggered only — nothing is fetched at install time or on startup. Only official checkpoint files (safetensors, tokenizer, config, license) are read from the Hugging Face Hub; nothing on this machine is uploaded. The model weights are Apache-2.0 by Alibaba/Qwen; the studio app stays MIT.</div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

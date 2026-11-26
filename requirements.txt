@@ -1,0 +1,12 @@
+fastapi==0.128.2
+uvicorn[standard]==0.48.0
+openai==3.57.0
+python-dotenv==1.2.2
+pydantic==2.13.5
+httpx==0.28.1
+requests==2.32.5
+# Official Hugging Face Hub client: powers the Model page's resumable download
+# of the Qwen/Qwen2.5-Coder-14B-Instruct checkpoint (user-triggered only).
+# 2.4.0 satisfies transformers 5.24.1 (requires huggingface-hub>=1.31,<3.0),
+# so the app-only install and the model extra resolve to the same version.
+huggingface_hub==2.4.0

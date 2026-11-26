@@ -1,0 +1,10 @@
+# Model weight binaries are never committed (see .gitignore); this only ensures
+# that if someone force-adds one anyway it is treated as an opaque binary and
+# never diffed, merged or line-ending-normalized.
+*.safetensors binary
+*.bin binary
+*.gguf binary
+*.ckpt binary
+*.pt binary
+*.pth binary
+*.onnx binary
