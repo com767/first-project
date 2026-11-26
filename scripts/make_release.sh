@@ -32,7 +32,16 @@ if git -C "$ROOT" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     echo "Refusing git archive from a dirty worktree. Commit all release changes first." >&2
     exit 2
   fi
-  git -C "$ROOT" archive --format=tar HEAD | tar -xf - -C "$STAGED"
+  # When this project directory is itself the repository root, HEAD is the
+  # project tree. When it is a tracked subdirectory of a parent repository,
+  # archive that subtree (resolved from the repository toplevel — the ":path"
+  # tree-ish is cwd-relative) so the staged tree stays rooted at the files.
+  GIT_TOP="$(git -C "$ROOT" rev-parse --show-toplevel)"
+  RELEASE_REV="HEAD"
+  if [[ "$GIT_TOP" != "$ROOT" ]]; then
+    RELEASE_REV="HEAD:${ROOT#"$GIT_TOP"/}"
+  fi
+  git -C "$GIT_TOP" archive --format=tar "$RELEASE_REV" | tar -xf - -C "$STAGED"
 else
   command -v zip >/dev/null 2>&1 || { echo "zip is required." >&2; exit 1; }
   command -v unzip >/dev/null 2>&1 || { echo "unzip is required." >&2; exit 1; }

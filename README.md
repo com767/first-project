@@ -4,6 +4,58 @@ Qwen Studio is a self-hostable starter for a Replit/Bolt-style AI coding workspa
 
 Qwen Studio is a **single-user local workspace**: there are no accounts, no registration and no login. Install it, start it, and the studio opens directly on the workspace. It includes a model gateway, a tool-using coding agent, a private Docker execution runner, per-project preview containers, and local static publishing. Exposing it beyond loopback requires your GPU endpoint, three isolated hostnames, TLS, a dedicated worker, and an explicit network security setup (see `PRODUCTION_READINESS.md`).
 
+## Screenshots
+
+All screenshots are captured from the real application (a seeded demo project, real API, real Model Manager state of the capture machine).
+
+| | |
+|---|---|
+| ![Workspace](docs/screens/02-workspace.png) |
+| **Workspace** — project explorer, code editor, sandbox terminal, AI builder chat and the project preview. |
+| ![Model manager](docs/screens/03-model-manager.png) |
+| **Model Manager** — download / resume / verify the official `Qwen/Qwen2.5-Coder-14B-Instruct` checkpoint from the Hugging Face Hub, on your explicit click only. |
+| ![New project](docs/screens/04-new-project.png) |
+| **New project** dialog. |
+| ![Empty workspace](docs/screens/01-empty-workspace.png) |
+| **Empty workspace** — what you see on first start. |
+| ![Narrow layout](docs/screens/05-narrow.png) |
+| **Responsive** narrow layout. |
+
+## Run it on your own PC (local hosting — no Docker needed)
+
+For everyday use Qwen Studio is a loopback-only desktop-style app: the studio **and** the model run on your machine, and nothing is exposed to the internet.
+
+**Hardware / software requirements**
+
+| Item | Requirement |
+|---|---|
+| OS | Windows 10/11, Linux, or macOS |
+| Python | 3.11 or newer |
+| Disk | 40 GB+ free (≈30 GB of it for the 14B safetensors weights, downloaded once from inside the app) |
+| GPU option (NVIDIA) | 40 GB+ VRAM for bf16, 24 GB for INT4, 10–12 GB conditional with reduced context — see `docs/GPU_GUIDE.md` |
+| CPU-only option | INT4 ≈10–12 GB RAM at ≈2–5 tokens/s (bf16 ≈30 GB RAM at ≈1–3 tokens/s) — see `docs/CPU_GUIDE.md` |
+| Internet | Needed once for the install and the model download; running the model afterwards is fully offline |
+
+**Windows 10/11 (plain CMD, no PowerShell needed for install)**
+
+```bat
+scripts\install.bat --with-model --cuda   & REM NVIDIA GPU: CUDA torch build + a real torch.cuda check
+scripts\install.bat --with-model --cpu    & REM no GPU: CPU torch build
+scripts\start.bat
+```
+Then open **http://127.0.0.1:8080**.
+
+**Linux / macOS**
+
+```bash
+bash scripts/install.sh --with-model --cuda   # NVIDIA GPU
+bash scripts/install.sh --with-model --cpu    # CPU-only
+bash scripts/start.sh
+```
+Then open **http://127.0.0.1:8080** (stop later with `scripts/stop.sh` / `scripts\stop.bat`).
+
+**Get the model (one-time, on your click only):** press **Model** in the top bar → **Download model**. The download is resumable, SHA-256 verified against the Hub manifest, and nothing is fetched at install time or on startup. Full details: `docs/INSTALL_WINDOWS.md`, `docs/INSTALL_LINUX.md`.
+
 ## What is implemented
 
 - **No accounts:** the studio opens directly on a single local workspace; there is no login, registration, logout, profile or password anywhere in the product. Loopback-only default binding, Origin and Fetch Metadata checks on browser mutations, and strict production secret checks remain.

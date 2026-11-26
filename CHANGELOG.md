@@ -57,6 +57,22 @@
   install guides document the CPU/CUDA choice and the real post-install verification;
   GPU guide documents the in-container `check_torch.py` verification and that the internal
   inference port stays unpublished.
+- **UI design pass 3 (Aurora Graphite, CSS-only):** a deeper charcoal palette with a faint
+  indigo undertone and a duotone electric-blue → violet accent (brand mark, primary
+  buttons, gradient text moments); glass sticky top bar with a pulsing online dot; accent
+  ticks on panel headings; layered panel surfaces with a soft top light and hover
+  elevation; gradient primary buttons with glow and refined press states; asymmetric chat
+  bubbles with entrance animation; shimmer progress bar and dot-indicator model badges;
+  sheen toast; grid-textured preview empty state; slimmer scrollbars; a `[hidden]` display
+  guard; favicon and descriptive meta tags. Every selector, id, breakpoint and behaviour
+  from previous passes is preserved — HTML structure and app.js are unchanged (the HTML
+  head only gains favicon/meta tags).
+- **README screenshots:** five real Playwright captures of the running app (workspace,
+  Model Manager, new-project dialog, empty state, narrow layout) now live in
+  `docs/screens/` and are embedded in the README.
+- **README local-hosting quick start:** a "Run it on your own PC" section with honest
+  hardware requirements (disk/VRAM/RAM per docs/GPU_GUIDE.md and docs/CPU_GUIDE.md) and
+  copy-paste install/start commands for Windows (CMD) and Linux/macOS.
 
 ## 0.7.2 — unlimited limits for the single-user workspace
 - Every application-side limit knob now supports **0 = unlimited** and ships unlimited by
