@@ -4,6 +4,8 @@ Qwen Studio is a self-hostable starter for a Replit/Bolt-style AI coding workspa
 
 Qwen Studio is a **single-user local workspace**: there are no accounts, no registration and no login. Install it, start it, and the studio opens directly on the workspace. It includes a model gateway, a tool-using coding agent, a private Docker execution runner, per-project preview containers, and local static publishing. Exposing it beyond loopback requires your GPU endpoint, three isolated hostnames, TLS, a dedicated worker, and an explicit network security setup (see `PRODUCTION_READINESS.md`).
 
+**Project report:** [REPORT.md](REPORT.md) — what this project does, the AI model behind it (Qwen2.5-Coder-14B-Instruct by the Qwen team at Alibaba Cloud: Apache-2.0, downloaded on demand, not included, non-affiliation notice), and the full list of additions made in this build. English + العربية.
+
 ## Screenshots
 
 All screenshots are captured from the real application (a seeded demo project, real API, real Model Manager state of the capture machine).

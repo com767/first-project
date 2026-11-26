@@ -73,6 +73,11 @@
 - **README local-hosting quick start:** a "Run it on your own PC" section with honest
   hardware requirements (disk/VRAM/RAM per docs/GPU_GUIDE.md and docs/CPU_GUIDE.md) and
   copy-paste install/start commands for Windows (CMD) and Linux/macOS.
+- **Project report (`REPORT.md`, English + العربية):** documents what the studio does, the
+  model behind it — Qwen2.5-Coder-14B-Instruct by the Qwen team at Alibaba Cloud
+  (Apache-2.0, downloaded on demand, never bundled, non-affiliation notice) — and the full
+  list of additions made in this build with the honest verification status; linked from the
+  README intro.
 
 ## 0.7.2 — unlimited limits for the single-user workspace
 - Every application-side limit knob now supports **0 = unlimited** and ships unlimited by
