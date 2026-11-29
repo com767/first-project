@@ -524,7 +524,7 @@ $('model-cancel').addEventListener('click', modelPause);
 $('model-verify').addEventListener('click', modelVerify);
 $('model-save-path').addEventListener('click', modelSavePath);
 $('model-delete').addEventListener('click', modelDelete);
-// Qwen Studio is a single-user local workspace: the studio opens directly on the
+// Oikentic is a single-user local workspace: the studio opens directly on the
 // workspace with no sign-in, registration or account setup step.
 (async () => {
   await checkHealth();

@@ -1,4 +1,4 @@
-"""Local weights inference engine for Qwen Studio.
+"""Local weights inference engine for Oikentic.
 
 Loads Hugging Face `safetensors` weights from a local directory (no network calls
 at runtime) and exposes an OpenAI-compatible chat completion implementation, so the
@@ -6,7 +6,7 @@ existing model gateway in `backend.agent` works unchanged while everything stays
 this host.
 
 The heavy dependencies (torch / transformers) are imported lazily so the rest of
-Qwen Studio keeps working when the local-model extra is not installed.
+Oikentic keeps working when the local-model extra is not installed.
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-logger = logging.getLogger("qwen_studio.local_inference")
+logger = logging.getLogger("oikentic.local_inference")
 
 # Qwen2.5-Instruct emits tool calls as <tool_call>{"name":...,"arguments":{...}}</tool_call>.
 _TOOL_CALL_BLOCK_RE = re.compile(r"<tool_call>\s*(.*?)\s*</tool_call>", re.DOTALL)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Structural account-removal verification for Qwen Studio (Phase 7).
+"""Structural account-removal verification for Oikentic (Phase 7).
 
 Scans the whole release tree for ANY remaining account-system artifacts:
 files, routes, UI markers, DB tables, env vars, scripts, and code references.

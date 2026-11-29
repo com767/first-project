@@ -20,7 +20,7 @@ docker compose config --quiet
 echo "Building isolated execution image..."
 docker build -t qwen-sandbox:latest ./sandbox
 
-echo "Building and starting Qwen Studio services..."
+echo "Building and starting Oikentic services..."
 docker compose up -d --build
 
 PORT="$(python3 - <<'PYPORT'
@@ -30,8 +30,8 @@ PYPORT
 )"
 HEALTH_URL="http://127.0.0.1:${PORT}/health"
 for attempt in $(seq 1 40); do
-  if curl --fail --silent --show-error "$HEALTH_URL" >/tmp/qwen-studio-health.json 2>/dev/null; then
-    echo "Qwen Studio API is healthy: $(cat /tmp/qwen-studio-health.json)"
+  if curl --fail --silent --show-error "$HEALTH_URL" >/tmp/oikentic-health.json 2>/dev/null; then
+    echo "Oikentic API is healthy: $(cat /tmp/oikentic-health.json)"
     echo "Now verify the Nginx TLS site and wildcard preview DNS from an external browser."
     exit 0
   fi

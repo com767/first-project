@@ -3,7 +3,7 @@ set -Eeuo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ARCHIVE="${1:-}"
 if [[ -z "$ARCHIVE" || ! -f "$ARCHIVE" ]]; then
-  echo "Usage: deploy/restore.sh backups/qwen-studio-YYYYMMDDTHHMMSSZ.tar.gz" >&2
+  echo "Usage: deploy/restore.sh backups/oikentic-YYYYMMDDTHHMMSSZ.tar.gz" >&2
   exit 2
 fi
 BACKUP_DIR="$(realpath "$ROOT/backups")"
@@ -24,5 +24,5 @@ docker run --rm \
   -v "$BACKUP_DIR:/backup:ro" \
   alpine:3.20 sh -c 'find /data -mindepth 1 -maxdepth 1 -exec rm -rf {} + && tar -xzf "/backup/$1" -C /data' restore "$ARCHIVE_NAME"
 docker compose start sandbox-runner app
-echo "Restore completed. Restore the matching qwen-studio-*.env file separately if needed."
+echo "Restore completed. Restore the matching oikentic-*.env file separately if needed."
 echo "Confirm app health and inspect user projects."

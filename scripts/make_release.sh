@@ -9,9 +9,9 @@ VERSION="$(python3 - <<'PY'
 import re
 from pathlib import Path
 source = Path('backend/app.py').read_text(encoding='utf-8')
-match = re.search(r'FastAPI\(title="Qwen Studio", version="([0-9]+\.[0-9]+\.[0-9]+)"', source)
+match = re.search(r'FastAPI\(title="Oikentic", version="([0-9]+\.[0-9]+\.[0-9]+)"', source)
 if not match:
-    raise SystemExit('Could not determine Qwen Studio version from backend/app.py')
+    raise SystemExit('Could not determine Oikentic version from backend/app.py')
 print(match.group(1))
 PY
 )"
@@ -21,10 +21,10 @@ OUTPUT_DIR="$(cd "$OUTPUT_DIR" && pwd)"
 case "$OUTPUT_DIR/" in
   "$ROOT/"*) echo "OUTPUT_DIR must be outside the repository tree." >&2; exit 2 ;;
 esac
-ARCHIVE="$OUTPUT_DIR/qwen_studio_v${VERSION}.zip"
+ARCHIVE="$OUTPUT_DIR/oikentic_v${VERSION}.zip"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-STAGED="$TMP/qwen_studio"
+STAGED="$TMP/oikentic"
 mkdir -p "$STAGED"
 
 if git -C "$ROOT" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
@@ -79,7 +79,7 @@ python3 "$STAGED/scripts/check_release.py" "$STAGED"
 rm -f "$ARCHIVE"
 (
   cd "$TMP"
-  zip -q -r "$ARCHIVE" qwen_studio
+  zip -q -r "$ARCHIVE" oikentic
 )
 echo "Created $ARCHIVE"
 echo "Archive contents:"

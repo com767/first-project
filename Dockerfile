@@ -34,13 +34,13 @@ COPY backend ./backend
 COPY inference ./inference
 COPY frontend ./frontend
 COPY scripts ./scripts
-COPY docker/entrypoint.sh /usr/local/bin/qwen-entrypoint
+COPY docker/entrypoint.sh /usr/local/bin/oikentic-entrypoint
 COPY README.md MODEL_NOTES.md LICENSE ./
-RUN chmod 0755 /usr/local/bin/qwen-entrypoint \
+RUN chmod 0755 /usr/local/bin/oikentic-entrypoint \
     && mkdir -p /app/workspace /app/workspace/projects /app/workspace/published /app/models \
     && chown -R appuser:appuser /app/workspace /app/models
 
-ENTRYPOINT ["/usr/local/bin/qwen-entrypoint"]
+ENTRYPOINT ["/usr/local/bin/oikentic-entrypoint"]
 ENV FORWARDED_ALLOW_IPS=172.28.0.1
 CMD ["sh", "-c", "exec uvicorn backend.app:app --host 0.0.0.0 --port 8080 --proxy-headers --forwarded-allow-ips \"${FORWARDED_ALLOW_IPS:-172.28.0.1}\""]
 EXPOSE 8080

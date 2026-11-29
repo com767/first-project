@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Create a production .env with the internal runner secret; never overwrite an existing file.
 
-Qwen Studio has no user accounts, so only the internal Backend-to-Runner token is
+Oikentic has no user accounts, so only the internal Backend-to-Runner token is
 generated here.
 """
 from __future__ import annotations

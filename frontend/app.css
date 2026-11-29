@@ -1,4 +1,4 @@
-/* Qwen Studio — Aurora Graphite theme (design pass 3, maximum polish).
+/* Oikentic — Aurora Graphite theme (design pass 3, maximum polish).
    Deep charcoal surfaces with a faint indigo undertone, a duotone
    electric-blue → violet accent reserved for brand and primary moments,
    layered elevation with a soft top light on every panel, glass top bar,
@@ -97,10 +97,8 @@ textarea:focus-visible,input:focus-visible,select:focus-visible{outline:none;bor
   position:sticky;top:0;z-index:6;
 }
 .brand-mark{
-  width:34px;height:34px;border-radius:11px;background:var(--grad-accent);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 16px rgba(91,138,240,.38);
-  display:grid;place-items:center;font-weight:800;color:white;font-size:16px;
-  letter-spacing:-.5px;user-select:none;
+  width:30px;height:30px;border-radius:9px;user-select:none;
+  filter:drop-shadow(0 2px 10px rgba(91,138,240,.30));
 }
 .brand-name{font-weight:760;letter-spacing:-.3px;font-size:15.5px}
 .brand-name span{

@@ -1,6 +1,6 @@
-# Connecting a model to Qwen Studio
+# Connecting a model to Oikentic
 
-Qwen Studio ships its own **local inference engine** (`inference/engine.py`). With
+Oikentic ships its own **local inference engine** (`inference/engine.py`). With
 `LOCAL_INFERENCE=true` the backend loads the operator-supplied `safetensors` weights from
 `models/<LOCAL_MODEL_NAME>/` and serves an OpenAI-compatible Chat Completions endpoint on
 loopback — no separate model server is needed. Keep the distinction clear:
@@ -33,7 +33,7 @@ vllm serve Qwen/Qwen2.5-Coder-14B-Instruct \
 
 The exact parser flags and hardware requirements depend on the vLLM and model versions. Consult the model card and vLLM documentation, then verify tool calling with a real request before connecting production traffic. The command above is an example, not a hardware guarantee or a claim that inference was tested by this repository.
 
-## 2. Configure Qwen Studio
+## 2. Configure Oikentic
 
 Set these values in the application `.env`:
 
@@ -49,7 +49,7 @@ For local development only, the model endpoint may be reachable from Compose at 
 
 ## 3. Verify
 
-1. Start the model server and verify its `/v1/models` endpoint from the Qwen Studio app container/network.
+1. Start the model server and verify its `/v1/models` endpoint from the Oikentic app container/network.
 2. Confirm `MODEL_NAME` matches a served model identifier.
 3. Send a simple chat request.
 4. Test at least one tool call that creates or edits a file in a disposable project.

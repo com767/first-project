@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 def test_nginx_studio_timeouts_exceed_runner_build_and_smoke_timeout():
-    nginx=(ROOT/'deploy/nginx-qwen-studio.conf').read_text()
+    nginx=(ROOT/'deploy/nginx-oikentic.conf').read_text()
     block=nginx.split('# Authenticated studio and per-project preview origins.',1)[1].split('server {',1)[1].split('\n}',1)[0]
     value=int(re.search(r'proxy_read_timeout\s+(\d+)s',block).group(1))
     source=(ROOT/'backend/sandbox_client.py').read_text()
@@ -18,7 +18,7 @@ def test_nginx_studio_timeouts_exceed_runner_build_and_smoke_timeout():
 
 def test_nginx_body_limit_exceeds_file_limit_plus_json_overhead():
     config=(ROOT/'backend/config.py').read_text(); maximum=int(re.search(r'MAX_FILE_BYTES\s*=\s*int\(os.getenv\([^,]+,\s*"(\d+)"',config).group(1))
-    nginx=(ROOT/'deploy/nginx-qwen-studio.conf').read_text()
+    nginx=(ROOT/'deploy/nginx-oikentic.conf').read_text()
     size=re.search(r'client_max_body_size\s+(\d+)([kKmM]?)',nginx)
     factor={'':1,'k':1024,'m':1024**2}[size.group(2).lower()]
     assert int(size.group(1))*factor >= maximum+100*1024

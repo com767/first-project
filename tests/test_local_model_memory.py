@@ -190,7 +190,7 @@ def test_manual_quantization_is_respected_even_when_tight(model_dir_14b: Path,
     """An explicit bf16 on a 24GB card is honored with a warning — never swapped silently."""
     engine = LocalModelEngine(model_dir_14b, model_name="Qwen2.5-Coder-14B-Instruct",
                               device="cuda", quantization="bf16")
-    with caplog.at_level(logging.WARNING, logger="qwen_studio.local_inference"):
+    with caplog.at_level(logging.WARNING, logger="oikentic.local_inference"):
         device, quant, _ = engine._resolve_device_and_quantization(FakeTorch(24.0, 23.5))
     assert (device, quant) == ("cuda", "bf16")
     assert "may fail with CUDA out of memory" in caplog.text
@@ -234,7 +234,7 @@ def test_mem_get_info_unavailable_falls_back_to_discounted_total(model_dir_14b: 
     fake = FakeTorch(24.0, 24.0, mem_get_info_fails=True)  # free unknown
     engine = LocalModelEngine(model_dir_14b, model_name="x",
                               device="auto", quantization="auto")
-    with caplog.at_level(logging.WARNING, logger="qwen_studio.local_inference"):
+    with caplog.at_level(logging.WARNING, logger="oikentic.local_inference"):
         device, quant, _ = engine._resolve_device_and_quantization(fake)
     assert (device, quant) == ("cuda", "int4")  # 24*0.85=20.4 free -> INT4, never BF16
     assert "Could not measure free VRAM" in caplog.text

@@ -1,4 +1,4 @@
-# دليل تثبيت Windows — Qwen Studio
+# دليل تثبيت Windows — Oikentic
 
 التثبيت من الصفر على ويندوز 10/11 بدون Docker، مع النموذج المحلي Qwen2.5-Coder-14B-Instruct.
 

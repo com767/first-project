@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Qwen Studio — self-hosted single-user AI coding workspace with local Qwen2.5-Coder-14B-Instruct weights.">
+  <meta name="description" content="Oikentic — self-hosted single-user AI coding workspace with local Qwen2.5-Coder-14B-Instruct weights.">
   <meta name="theme-color" content="#0c0d11">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b8af0'/%3E%3Cstop offset='1' stop-color='%238f6ef7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='15' font-weight='800' fill='white' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
-  <title>Qwen Studio — Coding Agent</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/favicon.png">
+  <link rel="icon" type="image/x-icon" href="/assets/brand/favicon.ico">
+  <title>Oikentic — Coding Agent</title>
   <link rel="stylesheet" href="/assets/app.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand-mark">Q</div>
-    <div class="brand-name">Qwen <span>Studio</span></div>
+    <img class="brand-mark" src="/assets/brand/logo-mark.png" alt="Oikentic logo" width="30" height="30">
+    <div class="brand-name">oikentic</div>
     <div class="topbar-right"><button id="model-manager-button" class="model-button" type="button" title="Manage the local model: download, verify, path, delete">Model</button><span id="model-status-pill" class="model-pill" hidden></span><span id="connection-dot" class="dot"></span><span id="connection-label">Checking API</span><span id="usage-pill" class="usage-pill" hidden></span></div>
   </header>
   <div id="proxy-warning-banner" class="proxy-warning-banner" role="alert" hidden>

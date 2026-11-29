@@ -1,4 +1,4 @@
-# Qwen Studio 0.7.2 — deployment readiness
+# Oikentic 0.7.2 — deployment readiness
 
 ## What this package is
 
@@ -11,7 +11,7 @@ This is a **single-user local self-hosted application**, not a multi-tenant SaaS
 3. Configure three different origin groups: `studio.<domain>`, `*.preview.<domain>`, and `*.sites.<domain>`. Obtain TLS certificates for the studio host, wildcard preview host, and wildcard published-sites host (plus the publish apex if serving its explicit 404 TLS server). A wildcard certificate normally requires DNS validation.
 4. Generate a long random `SANDBOX_RUNNER_TOKEN` (internal app-to-runner authentication only; there is no account secret), enter all real values in `.env`, and run `python3 deploy/preflight.py`.
 5. Keep `APP_BIND_ADDRESS=127.0.0.1` and `ALLOW_REMOTE_ACCESS=false`. The shipped quota/concurrency defaults are `0` = unlimited because the operator owns the machine; on any shared or remote exposure set explicit caps (for example `MAX_CONCURRENT_CHATS=4`, daily quotas, `MAX_FILE_BYTES`). Keep `SANDBOX_ALLOW_NETWORK_INSTALL=false` unless the internal Verdaccio proxy profile is deliberately enabled with `SANDBOX_NPM_REGISTRY_URL=http://npm-proxy:4873`.
-6. Install and validate the Nginx configuration in `deploy/nginx-qwen-studio.conf`, then run `deploy/deploy.sh`.
+6. Install and validate the Nginx configuration in `deploy/nginx-oikentic.conf`, then run `deploy/deploy.sh`.
 7. Open the studio, run a sample prompt, test file creation, run a sandbox check, start a preview, and publish a static site — all without any sign-in step.
 8. Configure backups, monitor disk and memory, and test restoration before any shared exposure.
 
@@ -83,7 +83,7 @@ The test suite and static checks do not prove Docker network isolation, Nginx ho
 
 ## Origin isolation
 
-Qwen Studio sets no cookies (no accounts, no sessions). Origin isolation still matters because
+Oikentic sets no cookies (no accounts, no sessions). Origin isolation still matters because
 generated project code must never share the application origin. Use a separate registered domain
 for preview and published code rather than sibling subdomains of the studio's parent domain.
 Production preflight and startup log a warning when the studio, preview, and publish origins

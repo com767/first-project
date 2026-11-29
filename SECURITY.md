@@ -19,6 +19,6 @@ Do not access, modify, or exfiltrate other users' data; do not run destructive t
 
 ## Deployment security notes
 
-Qwen Studio executes user-controlled project content. Do not expose it to untrusted users until the runner is deployed on a dedicated, disposable worker host, gVisor is verified, resource limits and network restrictions are active, and an independent security review has been completed. The runner's Docker daemon access is highly privileged. gVisor is defense in depth, not a complete security boundary. Keep the application host, runner host, model host, and their secrets separated where practical.
+Oikentic executes user-controlled project content. Do not expose it to untrusted users until the runner is deployed on a dedicated, disposable worker host, gVisor is verified, resource limits and network restrictions are active, and an independent security review has been completed. The runner's Docker daemon access is highly privileged. gVisor is defense in depth, not a complete security boundary. Keep the application host, runner host, model host, and their secrets separated where practical.
 
 Never commit `.env`, API keys, session secrets, user projects, logs containing personal data, or model weights. Rotate any secret that may have been exposed.

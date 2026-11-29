@@ -1,16 +1,16 @@
-Qwen Studio
-Copyright 2026 Qwen Studio contributors
+Oikentic
+Copyright 2026 Oikentic contributors
 
-This product includes software developed as part of the Qwen Studio project
+This product includes software developed as part of the Oikentic project
 (MIT License, see LICENSE).
 
-Qwen Studio is an independent open-source project. It is not affiliated with,
+Oikentic is an independent open-source project. It is not affiliated with,
 endorsed by, or officially connected to Alibaba Group or the Qwen team in any
 way. The "Qwen" name and mark remain the property of their original owners.
 
 The Qwen2.5-Coder-14B-Instruct language model used by this platform is provided
 under the Apache License 2.0 by The Qwen Team / Alibaba Group.
-Qwen Studio does not modify, retrain, or claim ownership of the model or its
+Oikentic does not modify, retrain, or claim ownership of the model or its
 weights. Model weights are loaded from local files and are never redistributed
 inside the application code. See LICENSES.md for full attribution.
 

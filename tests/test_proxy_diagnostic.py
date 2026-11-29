@@ -14,7 +14,7 @@ def reset_diagnostic():
 def test_suspect_proxy_detected_after_repeated_unapplied_forwarded_headers(caplog):
     reset_diagnostic()
     scope = {"client": ("172.28.0.1", 50000)}
-    with caplog.at_level(logging.WARNING, logger="qwen_studio.proxy_headers"):
+    with caplog.at_level(logging.WARNING, logger="oikentic.proxy_headers"):
         for tick in range(21):
             app_module._record_forwarded_headers_not_applied(
                 scope, "198.51.100.24", now=1000.0 + tick / 10

@@ -1,4 +1,4 @@
-"""Local model download / verify / bind manager for Qwen Studio.
+"""Local model download / verify / bind manager for Oikentic.
 
 Adds a user-triggered, resumable downloader for the official
 ``Qwen/Qwen2.5-Coder-14B-Instruct`` checkpoint on the Hugging Face Hub, target
@@ -46,7 +46,7 @@ import requests
 
 from . import config as config_module
 
-logger = logging.getLogger("qwen_studio.model_manager")
+logger = logging.getLogger("oikentic.model_manager")
 
 DEFAULT_REPO_ID = "Qwen/Qwen2.5-Coder-14B-Instruct"
 # Tests and local mirrors can point the manager at another endpoint; the
@@ -461,7 +461,7 @@ def activate_runtime(target_dir: Path, model_name_value: str) -> dict[str, Any]:
         result["restart_required"] = True
         result["detail"] = (
             f"Could not start the engine in the running process ({_short(exc, 220)}). "
-            "LOCAL_INFERENCE=true was saved; restart Qwen Studio to load the model."
+            "LOCAL_INFERENCE=true was saved; restart Oikentic to load the model."
         )
         logger.warning("Local model runtime activation failed: %s", exc)
         return result
@@ -962,7 +962,7 @@ class ModelManager:
                 "engine_still_loaded": engine_still_loaded,
                 "detail": ("Model files deleted and LOCAL_INFERENCE=false saved to .env."
                            + (" The running engine still holds the weights in memory; "
-                              "restart Qwen Studio to fully unload them." if engine_still_loaded else ""))}
+                              "restart Oikentic to fully unload them." if engine_still_loaded else ""))}
 
 
 _manager_singleton = ModelManager()

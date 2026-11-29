@@ -1,6 +1,6 @@
 """OpenAI-compatible HTTP wrapper around the local weights engine.
 
-Started in a daemon thread from the Qwen Studio lifespan when `LOCAL_INFERENCE=true`.
+Started in a daemon thread from the Oikentic lifespan when `LOCAL_INFERENCE=true`.
 Bound to loopback only: the studio backend talks to it over `MODEL_BASE_URL`, and no
 traffic leaves the host for model inference.
 """
@@ -15,7 +15,7 @@ from pydantic import BaseModel
 
 from .engine import EngineNotAvailable, EngineNotReady, LocalModelEngine
 
-logger = logging.getLogger("qwen_studio.local_inference")
+logger = logging.getLogger("oikentic.local_inference")
 
 _ENGINE: LocalModelEngine | None = None
 _SERVER_THREAD: threading.Thread | None = None
@@ -35,7 +35,7 @@ class ChatCompletionRequest(BaseModel):
 
 def create_app(engine: LocalModelEngine) -> FastAPI:
     app = FastAPI(
-        title="Qwen Studio Local Inference",
+        title="Oikentic Local Inference",
         version="0.7.2",
         docs_url=None,
         redoc_url=None,
@@ -52,7 +52,7 @@ def create_app(engine: LocalModelEngine) -> FastAPI:
     def health() -> dict[str, Any]:
         return {
             "status": "ok",
-            "service": "qwen-studio-local-inference",
+            "service": "oikentic-local-inference",
             "model": engine.model_name,
             **engine.status,
         }
@@ -66,7 +66,7 @@ def create_app(engine: LocalModelEngine) -> FastAPI:
                     "id": engine.model_name,
                     "object": "model",
                     "created": 0,
-                    "owned_by": "qwen-studio-local",
+                    "owned_by": "oikentic-local",
                 }
             ],
         }
@@ -115,7 +115,7 @@ def start_local_inference(
     )
     _ENGINE = engine
 
-    import uvicorn  # noqa: PLC0415 - uvicorn is always installed with Qwen Studio
+    import uvicorn  # noqa: PLC0415 - uvicorn is always installed with Oikentic
 
     app = create_app(engine)
     config = uvicorn.Config(app, host=host, port=port, log_level="warning", access_log=False)

@@ -1,8 +1,12 @@
-# Qwen Studio v0.7.2 — self-hosted coding-agent beta (local weights mode)
+# Oikentic v0.7.2 — self-hosted coding-agent beta (local weights mode)
 
-Qwen Studio is a self-hostable starter for a Replit/Bolt-style AI coding workspace built around **Qwen2.5-Coder-14B-Instruct**. It does not alter or fine-tune the model weights.
+<p align="center"><img src="docs/brand/oikentic-lockup.png" alt="Oikentic — self-hosted local AI coding studio" width="560"></p>
 
-Qwen Studio is a **single-user local workspace**: there are no accounts, no registration and no login. Install it, start it, and the studio opens directly on the workspace. It includes a model gateway, a tool-using coding agent, a private Docker execution runner, per-project preview containers, and local static publishing. Exposing it beyond loopback requires your GPU endpoint, three isolated hostnames, TLS, a dedicated worker, and an explicit network security setup (see `PRODUCTION_READINESS.md`).
+> **Brand note.** This project was developed and released through v0.7.1 under the working title "Qwen Studio"; as of v0.7.2 the product is branded **Oikentic**. Oikentic runs the open-weights `Qwen2.5-Coder-14B-Instruct` model, which remains the property of the Qwen team (see `NOTICE`).
+
+Oikentic is a self-hostable starter for a Replit/Bolt-style AI coding workspace built around **Qwen2.5-Coder-14B-Instruct**. It does not alter or fine-tune the model weights.
+
+Oikentic is a **single-user local workspace**: there are no accounts, no registration and no login. Install it, start it, and the studio opens directly on the workspace. It includes a model gateway, a tool-using coding agent, a private Docker execution runner, per-project preview containers, and local static publishing. Exposing it beyond loopback requires your GPU endpoint, three isolated hostnames, TLS, a dedicated worker, and an explicit network security setup (see `PRODUCTION_READINESS.md`).
 
 **Project report:** [REPORT.md](REPORT.md) — what this project does, the AI model behind it (Qwen2.5-Coder-14B-Instruct by the Qwen team at Alibaba Cloud: Apache-2.0, downloaded on demand, not included, non-affiliation notice), and the full list of additions made in this build. English + العربية.
 
@@ -25,7 +29,7 @@ All screenshots are captured from the real application (a seeded demo project, r
 
 ## Run it on your own PC (local hosting — no Docker needed)
 
-For everyday use Qwen Studio is a loopback-only desktop-style app: the studio **and** the model run on your machine, and nothing is exposed to the internet.
+For everyday use Oikentic is a loopback-only desktop-style app: the studio **and** the model run on your machine, and nothing is exposed to the internet.
 
 **Hardware / software requirements**
 
@@ -101,7 +105,7 @@ The application container does **not** receive the Docker socket. The runner doe
 - Enough GPU/CPU memory for the model/precision/quantization you select (see `docs/GPU_GUIDE.md` / `docs/CPU_GUIDE.md`).
 - A domain and TLS certificates for a public deployment (not needed for a personal local run).
 
-Qwen Studio does not include the Qwen weights in its repository or Docker images, and nothing
+Oikentic does not include the Qwen weights in its repository or Docker images, and nothing
 is downloaded at install time or on startup. Press **Model → Download model** in the UI to
 fetch `Qwen/Qwen2.5-Coder-14B-Instruct` into `models/Qwen2.5-Coder-14B-Instruct/` on your
 explicit request (resumable + SHA-256 verified), or copy the safetensors files there yourself
@@ -117,7 +121,7 @@ cp .env.example .env
 python -c "import secrets; print(secrets.token_urlsafe(48))"
 ```
 
-Put the generated value in `SANDBOX_RUNNER_TOKEN`. There is no `AUTH_SECRET`: Qwen Studio has no user accounts or session cookies. `SANDBOX_RUNNER_TOKEN` authenticates only the internal Backend-to-Runner connection. Never commit `.env`.
+Put the generated value in `SANDBOX_RUNNER_TOKEN`. There is no `AUTH_SECRET`: Oikentic has no user accounts or session cookies. `SANDBOX_RUNNER_TOKEN` authenticates only the internal Backend-to-Runner connection. Never commit `.env`.
 
 On Windows PowerShell, copy the environment file with:
 
@@ -151,7 +155,7 @@ not a replacement for native tool calling; use the native parser for production.
 
 ### Option B: Local weights mode — bundled inference, no external model server
 
-If you do not want to run a separate model server, Qwen Studio can load the weights itself.
+If you do not want to run a separate model server, Oikentic can load the weights itself.
 The backend starts a loopback-only, OpenAI-compatible inference service (`inference/`)
 backed by Hugging Face `transformers`, and points the model gateway at it automatically.
 
@@ -405,7 +409,7 @@ SANDBOX_ALLOW_NETWORK_INSTALL=false
 
 Configure the reverse proxy to preserve the incoming `Host` header for the app host, `*.preview.example.com`, and `*.sites.example.com`, forward to the application port, and terminate TLS with certificates covering both wildcard domains. Configure wildcard DNS for both preview and publish domains. The app derives a project preview URL as `<project-id>.preview.example.com` and each published deployment URL as `https://<slug>.sites.example.com/`. Every published deployment therefore has its own browser origin; path-based deployment URLs are not served. The bare `sites.example.com` host returns 404 and serves no UI or API. Preview URLs and published URLs are capability links: anyone who receives one can view that project's content. The preview and each publish origin are separate from the application origin so generated project code never shares the origin that serves the studio UI and API.
 
-A maintained Nginx configuration template is provided at [`deploy/nginx-qwen-studio.conf`](deploy/nginx-qwen-studio.conf). It includes an HTTP-to-HTTPS redirect, wildcard preview host routing, API rate limiting, proxy headers, and preview WebSocket upgrade forwarding. Install it in the Nginx `http {}` context and replace the example hostnames and certificate paths.
+A maintained Nginx configuration template is provided at [`deploy/nginx-oikentic.conf`](deploy/nginx-oikentic.conf). It includes an HTTP-to-HTTPS redirect, wildcard preview host routing, API rate limiting, proxy headers, and preview WebSocket upgrade forwarding. Install it in the Nginx `http {}` context and replace the example hostnames and certificate paths.
 
 Use certificates that actually cover `studio.example.com`, `*.preview.example.com`, and `*.sites.example.com` (the publish certificate should also cover the bare `sites.example.com` apex for its 404 TLS server); generic example certificate paths are not enough. Do not expose the runner port publicly.
 
@@ -446,11 +450,11 @@ Published sites use isolated origins `https://<site-slug>.<PUBLISH_DOMAIN>/`. Pa
 - Published sites are static files on this server, not Vercel/Netlify/Cloudflare deployments. No external hosting provider or CDN is connected.
 - Vite/React build output such as `dist/index.html` is supported if the project has a working `build` script. Static HTML projects are supported directly. Next.js requires an explicit static export producing `out/index.html`; server-rendered Next.js projects are not hosted by this static publisher.
 - Live preview starts a project process in a constrained container. It has no external network. WebSocket-based hot-module reload may not pass through the HTTP-only preview proxy; refresh the page if HMR does not update.
-- Qwen Studio has **no account system by design**: no registration, login, roles, password recovery, email verification, or user profiles exist anywhere in the codebase. Billing/subscriptions, payment processing, organization/team features, OAuth, admin UI, external cloud deploy providers, custom domains, and usage-based model billing are also **not implemented**. Quotas here are limits, not a payment system.
+- Oikentic has **no account system by design**: no registration, login, roles, password recovery, email verification, or user profiles exist anywhere in the codebase. Billing/subscriptions, payment processing, organization/team features, OAuth, admin UI, external cloud deploy providers, custom domains, and usage-based model billing are also **not implemented**. Quotas here are limits, not a payment system.
 
 ## Security: do not skip this
 
-This code includes important guardrails, but it is not a security certification. Qwen Studio is designed as a single-user local application; it is not a hardened public multi-tenant SaaS, and removing the login wall means network-level controls are the boundary.
+This code includes important guardrails, but it is not a security certification. Oikentic is designed as a single-user local application; it is not a hardened public multi-tenant SaaS, and removing the login wall means network-level controls are the boundary.
 
 1. **Docker socket risk:** the Runner mounts `/var/run/docker.sock`. Access to this socket is effectively privileged access to the Docker host. Run the Runner on a dedicated disposable VM/worker machine with no production secrets or important host data. For a commercial public service, replace this design with remote sandbox workers using gVisor, Kata Containers, or microVMs, with a control plane that does not expose the host Docker socket to the web app.
 2. **Runner token:** keep it long and random, and never put it in the frontend. Keep Runner on the private network.
@@ -476,7 +480,7 @@ See [`VALIDATION.md`](VALIDATION.md) for automated checks and unverified infrast
 
 ### Release archive packaging and dotfiles
 
-Use `./scripts/make_release.sh` to create `qwen_studio_vX.Y.Z.zip` next to the repository
+Use `./scripts/make_release.sh` to create `oikentic_vX.Y.Z.zip` next to the repository
 (or set `OUTPUT_DIR` to choose another directory). It stages a clean copy, validates it with
 `scripts/check_release.py`, and prints the final archive contents and size. The ZIP is kept
 outside the repository tree so it cannot be mistaken for a nested release artifact.
@@ -488,7 +492,7 @@ before building and fails if a required dotfile is missing or runtime data is pr
 
 ### Preview/publish origin isolation
 
-Qwen Studio sets no cookies, so there is no session-cookie configuration. What remains important
+Oikentic sets no cookies, so there is no session-cookie configuration. What remains important
 is browser-origin isolation between the studio and generated code: use a **separate registered
 domain** for previews and published sites, not merely sibling subdomains of the studio's parent
 domain. For example, host the studio at `studio.example.com`, previews under
@@ -514,6 +518,6 @@ workspace; restore from the automatic backup if that is not what you want.
 
 ## Open-source project
 
-This repository is licensed under the MIT License; see `LICENSE`. The license applies to this repository's code only, not to Qwen model weights, third-party dependencies, or other separately licensed assets. Qwen Studio is an **independent open-source project: it is not affiliated with, endorsed by, or officially connected to Alibaba Group or the Qwen team in any way** — the Qwen2.5-Coder-14B-Instruct weights remain the property of their original authors and are used and redistributed (when the operator chooses to download them) under their own Apache-2.0 license. See `CONTRIBUTING.md` for development and pull-request requirements, `CODE_OF_CONDUCT.md` for community expectations, and `SECURITY.md` for private vulnerability reporting and critical sandbox warnings. Model serving and license separation are documented in `docs/MODEL_DEPLOYMENT.md`.
+This repository is licensed under the MIT License; see `LICENSE`. The license applies to this repository's code only, not to Qwen model weights, third-party dependencies, or other separately licensed assets. Oikentic is an **independent open-source project: it is not affiliated with, endorsed by, or officially connected to Alibaba Group or the Qwen team in any way** — the Qwen2.5-Coder-14B-Instruct weights remain the property of their original authors and are used and redistributed (when the operator chooses to download them) under their own Apache-2.0 license. See `CONTRIBUTING.md` for development and pull-request requirements, `CODE_OF_CONDUCT.md` for community expectations, and `SECURITY.md` for private vulnerability reporting and critical sandbox warnings. Model serving and license separation are documented in `docs/MODEL_DEPLOYMENT.md`.
 
 GitHub Actions runs the automated verification suite on pushes and pull requests. Before making a repository public, review dependency and asset licenses, inspect the full Git history for secrets, configure maintainers and private security reporting, and complete `OPEN_SOURCE_RELEASE_CHECKLIST.md`.

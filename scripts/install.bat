@@ -1,5 +1,5 @@
 @echo off
-REM Qwen Studio installer for Windows (PowerShell-free, plain cmd).
+REM Oikentic installer for Windows (PowerShell-free, plain cmd).
 REM   scripts\install.bat                       - app only
 REM   scripts\install.bat --with-model          - app + torch/transformers; torch build
 REM                                               auto-picked (NVIDIA detected - CUDA, else CPU)
@@ -30,7 +30,7 @@ cd /d "%~dp0.."
 set "PROJECT_DIR=%cd%"
 set "WITH_MODEL=0"
 set "TORCH_BUILD="
-echo == Qwen Studio installer ==
+echo == Oikentic installer ==
 echo project: %PROJECT_DIR%
 setlocal EnableDelayedExpansion
 

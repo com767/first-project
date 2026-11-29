@@ -1,4 +1,6 @@
-# Qwen Studio 0.7.2 — Project Report | تقرير المشروع
+# Oikentic 0.7.2 — Project Report | تقرير المشروع
+
+> **Brand.** The product is branded **Oikentic** (logo assets: `docs/brand/`, `frontend/brand/`). It was developed and released through v0.7.1 under the working title "Qwen Studio"; as of v0.7.2 the studio is named Oikentic. Everything below about the model refers to the open-weights Qwen2.5-Coder-14B-Instruct and its owners.
 
 [English](#english) · [العربية](#العربية)
 
@@ -8,7 +10,7 @@
 
 ### 1. What this project is
 
-Qwen Studio is a **self-hosted, single-user, local AI coding workspace** — a Replit/Bolt-style studio that you install and run **on your own PC**. After installation it opens directly in the browser at `http://127.0.0.1:8080`; there is **no account system, no registration and no login** anywhere in the product. By default it binds to the loopback interface only, and nothing is exposed to the internet.
+Oikentic is a **self-hosted, single-user, local AI coding workspace** — a Replit/Bolt-style studio that you install and run **on your own PC**. After installation it opens directly in the browser at `http://127.0.0.1:8080`; there is **no account system, no registration and no login** anywhere in the product. By default it binds to the loopback interface only, and nothing is exposed to the internet.
 
 One install gives you the complete loop: a project workspace (file explorer, code editor, AI builder chat with persisted history), a Terminal panel that runs whitelisted build/test profiles inside an isolated sandbox and shows the real exit code, stdout/stderr and isolation summary, an AI coding agent that edits real files on disk, optional live previews and static publishing of finished projects, and a **Model Manager** that fetches the official Qwen checkpoint onto your machine — on your explicit click only. The model itself runs locally from the downloaded weights, so day-to-day use after the one-time download is fully offline.
 
@@ -24,7 +26,7 @@ One install gives you the complete loop: a project workspace (file explorer, cod
 | How the model runs | Locally, in-process (the `inference/` engine, Hugging Face `transformers`, `local_files_only=True`), served on loopback `127.0.0.1:8100/v1` in OpenAI-compatible format. After the one-time download, inference is fully offline |
 | Are the weights modified? | **No.** The studio never fine-tunes or alters the weights; it loads them read-only and serves them as-is |
 
-> **Non-affiliation notice.** Qwen Studio is an independent open-source project. It is **not affiliated with, endorsed by, or sponsored by Alibaba Group, Alibaba Cloud, or the Qwen team** in any way. The names "Qwen" and "Qwen2.5-Coder-14B-Instruct" refer to the open-weights model and are used solely to identify the model this studio runs; all trademarks and all rights in the model remain with their respective owners. See `LICENSES.md` and `NOTICE`.
+> **Non-affiliation notice.** Oikentic is an independent open-source project. It is **not affiliated with, endorsed by, or sponsored by Alibaba Group, Alibaba Cloud, or the Qwen team** in any way. The names "Qwen" and "Qwen2.5-Coder-14B-Instruct" refer to the open-weights model and are used solely to identify the model this studio runs; all trademarks and all rights in the model remain with their respective owners. See `LICENSES.md` and `NOTICE`.
 
 ### 3. What the studio does
 
@@ -38,7 +40,7 @@ One install gives you the complete loop: a project workspace (file explorer, cod
 
 ### 4. Modifications added in this build
 
-The base of this repository was the open-source Qwen Studio 0.7.0 starter (a multi-user web app with an account system and an external model endpoint). Everything below was designed, implemented and verified **as additions in this build**; the full change record lives in `CHANGELOG.md`.
+The base of this repository was an open-source starter (released through v0.7.1 under the working title "Qwen Studio"; the product is branded Oikentic as of v0.7.2) — a multi-user web app with an account system and an external model endpoint). Everything below was designed, implemented and verified **as additions in this build**; the full change record lives in `CHANGELOG.md`.
 
 **Single-user local workspace (0.7.1)**
 - Removed the entire account system — no login, registration, sessions, roles or passwords; the studio opens directly on the workspace; every former `/api/auth/*` route answers 404 (a dedicated scan script plus tests pin the absence).
@@ -90,11 +92,11 @@ Development environment: **Linux, CPU-only, no Docker daemon, no GPU, no Windows
 
 | Component | License | Rights holder |
 |---|---|---|
-| Qwen Studio application code | MIT (`LICENSE`) | This project's author |
+| Oikentic application code | MIT (`LICENSE`) | This project's author |
 | Qwen2.5-Coder-14B-Instruct weights | Apache-2.0 | Alibaba Cloud / the Qwen team |
 | Third-party dependencies | Their own licenses, tabulated in `LICENSES.md` | Their respective owners |
 
-Qwen Studio claims no ownership of the Qwen model, never modifies its weights, and is **not affiliated with Alibaba Group, Alibaba Cloud, or the Qwen team**. The model is downloaded by the operator, on the operator's explicit request, under its own Apache-2.0 license.
+Oikentic claims no ownership of the Qwen model, never modifies its weights, and is **not affiliated with Alibaba Group, Alibaba Cloud, or the Qwen team**. The model is downloaded by the operator, on the operator's explicit request, under its own Apache-2.0 license.
 
 ### 7. Where to look next
 
@@ -109,7 +111,7 @@ Qwen Studio claims no ownership of the Qwen model, never modifies its weights, a
 
 ### ١) ما هذا المشروع؟
 
-Qwen Studio هو **مساحة عمل برمجية بالذكاء الاصطناعي، محلية وللمستخدم الواحد، تستضافها بنفسك** — استوديو بأسلوب Replit/Bolt تثبّته وتشغّله **على جهازك الشخصي**. بعد التثبيت يفتح مباشرة في المتصفح على `http://127.0.0.1:8080`، ولا يوجد في المنتج أي **نظام حسابات**: لا تسجيل دخول ولا إنشاء حساب ولا جلسات ولا كلمات مرور. افتراضيًا يلتقط التطبيق على واجهة الحلقة المحلية (loopback) فقط، ولا يُكشف أي شيء للإنترنت.
+Oikentic هو **مساحة عمل برمجية بالذكاء الاصطناعي، محلية وللمستخدم الواحد، تستضافها بنفسك** — استوديو بأسلوب Replit/Bolt تثبّته وتشغّله **على جهازك الشخصي**. بعد التثبيت يفتح مباشرة في المتصفح على `http://127.0.0.1:8080`، ولا يوجد في المنتج أي **نظام حسابات**: لا تسجيل دخول ولا إنشاء حساب ولا جلسات ولا كلمات مرور. افتراضيًا يلتقط التطبيق على واجهة الحلقة المحلية (loopback) فقط، ولا يُكشف أي شيء للإنترنت.
 
 تثبيت واحد يمنحك الحلقة الكاملة: مساحة عمل للمشاريع (مستكشف ملفات، محرر أكواد، محادثة وكيل برمجي مع سجل محفوظ)، ولوحة Terminal تشغّل ملفات بناء/اختبار مُدرجة في قائمة بيضاء داخل عزل وتُظهر رمز الخروج الحقيقي والمخرجات، ووكيلًا برمجيًا يعدّل ملفاتك الحقيقية على القرص، ومعاينات حية ونشرًا ثابتًا للمشاريع الجاهزة (اختياري)، و**مدير النموذج** الذي يجلب نقطة تفتيش Qwen الرسمية إلى جهازك — بموافقتك الصريحة فقط. النموذج نفسه يعمل محليًا من الأوزان المنزّلة، فالاستخدام اليومي بعد التنزيل لمرة واحدة **غير متصل بالإنترنت إطلاقًا**.
 
@@ -125,7 +127,7 @@ Qwen Studio هو **مساحة عمل برمجية بالذكاء الاصطنا�
 | كيف يعمل النموذج؟ | محليًا داخل العملية (محرك `inference/`، مكتبة `transformers`، بوضع `local_files_only=True`)، ويُقدَّم على الحلقة المحلية `127.0.0.1:8100/v1` بصيغة متوافقة مع OpenAI. بعد التنزيل لمرة واحدة يعمل النموذج دون أي اتصال بالإنترنت |
 | هل تُعدَّل الأوزان؟ | **لا.** الاستوديو لا يُدرب النموذج ولا يعدّل أوزانه؛ يقرأها للقراءة فقط ويقدمها كما هي |
 
-> **إشعار عدم الانتماء.** Qwen Studio مشروع مفتوح المصدر مستقل، وهو **غير منتسب إلى Alibaba Group أو Alibaba Cloud أو فريق Qwen، ولا يحصل على تأييدهم أو رعايتهم بأي شكل**. اسما «Qwen» و«Qwen2.5-Coder-14B-Instruct» يشيران إلى النموذج مفتوح الأوزان ويُستخدمان للتعريف بالنموذج الذي يشغّله هذا الاستوديو فقط؛ جميع العلامات التجارية وجميع حقوق النموذج مملوكة لأصحابها. راجع `LICENSES.md` و`NOTICE`.
+> **إشعار عدم الانتماء.** Oikentic مشروع مفتوح المصدر مستقل، وهو **غير منتسب إلى Alibaba Group أو Alibaba Cloud أو فريق Qwen، ولا يحصل على تأييدهم أو رعايتهم بأي شكل**. اسما «Qwen» و«Qwen2.5-Coder-14B-Instruct» يشيران إلى النموذج مفتوح الأوزان ويُستخدمان للتعريف بالنموذج الذي يشغّله هذا الاستوديو فقط؛ جميع العلامات التجارية وجميع حقوق النموذج مملوكة لأصحابها. راجع `LICENSES.md` و`NOTICE`.
 
 ### ٣) ماذا يقدم الاستوديو؟
 
@@ -139,7 +141,7 @@ Qwen Studio هو **مساحة عمل برمجية بالذكاء الاصطنا�
 
 ### ٤) التعديلات المضافة في هذه النسخة
 
-أساس هذا المستودع هو نسخة Qwen Studio 0.7.0 مفتوحة المصدر (تطبيق ويب متعدد المستخدمين بنظام حسابات ونقطة نهاية نموذج خارجية). كل ما يلي صُمم ونُفِّذ وتم التحقق منه **بوصفه إضافات في هذه النسخة**، والسجل الكامل للتغييرات في `CHANGELOG.md`.
+أساس هذا المستودع هو نسخة مفتوحة المصدر (صدرت حتى v0.7.1 تحت اسم العمل «Qwen Studio»؛ وبات المنتج يحمل العلامة Oikentic اعتبارًا من v0.7.2) — تطبيق ويب متعدد المستخدمين بنظام حسابات ونقطة نهاية نموذج خارجية). كل ما يلي صُمم ونُفِّذ وتم التحقق منه **بوصفه إضافات في هذه النسخة**، والسجل الكامل للتغييرات في `CHANGELOG.md`.
 
 **مساحة العمل المحلية للمستخدم الواحد (0.7.1)**
 - حُذف نظام الحسابات بالكامل — لا تسجيل دخول ولا حسابات ولا جلسات ولا أدوار ولا كلمات مرور؛ يفتح الاستوديو مباشرة على مساحة العمل؛ كل مسارات `/api/auth/*` السابقة تجيب 404 (سكربت فحص مخصص واختبارات تثبّت الغياب).
@@ -191,11 +193,11 @@ Qwen Studio هو **مساحة عمل برمجية بالذكاء الاصطنا�
 
 | المكوّن | الترخيص | صاحب الحقوق |
 |---|---|---|
-| كود تطبيق Qwen Studio | MIT (`LICENSE`) | مؤلف هذا المشروع |
+| كود تطبيق Oikentic | MIT (`LICENSE`) | مؤلف هذا المشروع |
 | أوزان Qwen2.5-Coder-14B-Instruct | Apache-2.0 | Alibaba Cloud / فريق Qwen |
 | تبعيات الطرف الثالث | تراخيصها الخاصة مرصودة في `LICENSES.md` | أصحابها |
 
-لا يدّعي Qwen Studio أي ملكية على نموذج Qwen، ولا يعدّل أوزانه أبدًا، وهو **غير منتسب إلى Alibaba Group أو Alibaba Cloud أو فريق Qwen**. النموذج يُنزِّله المشغّل بطلبه الصريح تحت ترخيصه الخاص Apache-2.0.
+لا يدّعي Oikentic أي ملكية على نموذج Qwen، ولا يعدّل أوزانه أبدًا، وهو **غير منتسب إلى Alibaba Group أو Alibaba Cloud أو فريق Qwen**. النموذج يُنزِّله المشغّل بطلبه الصريح تحت ترخيصه الخاص Apache-2.0.
 
 ### ٧) خطوتك التالية
 

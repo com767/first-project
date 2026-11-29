@@ -1,5 +1,5 @@
 #!/bin/bash
-# Qwen Studio installer: prepares a Python virtual environment and installs
+# Oikentic installer: prepares a Python virtual environment and installs
 # everything needed to run the platform locally.
 #
 #   bash scripts/install.sh                          # app only (external model API optional)
@@ -39,7 +39,7 @@ if [ -n "$TORCH_BUILD" ] && [ "$WITH_MODEL" = false ]; then
   echo "ERROR: --cpu/--cuda only make sense together with --with-model."; exit 2
 fi
 
-echo "== Qwen Studio installer =="
+echo "== Oikentic installer =="
 echo "project: $PROJECT_DIR"
 
 # 1. Python version ------------------------------------------------------------

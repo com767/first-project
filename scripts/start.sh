@@ -1,5 +1,5 @@
 #!/bin/bash
-# Start Qwen Studio (app + bundled local inference when LOCAL_INFERENCE=true).
+# Start Oikentic (app + bundled local inference when LOCAL_INFERENCE=true).
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
@@ -7,8 +7,8 @@ cd "$(dirname "$0")/.."
 if [ -f .env ]; then set -a; . ./.env; set +a; fi
 APP_PORT="${APP_PORT:-8080}"
 BIND="${APP_BIND_ADDRESS:-127.0.0.1}"
-PID_FILE=".runtime/qwen-studio.pid"
-LOG_FILE=".runtime/qwen-studio.log"
+PID_FILE=".runtime/oikentic.pid"
+LOG_FILE=".runtime/oikentic.log"
 mkdir -p .runtime
 
 # Reuse the project virtualenv when present
@@ -16,11 +16,11 @@ PY=python3
 if [ -x .venv/bin/python ]; then PY=.venv/bin/python; fi
 
 if [ -f "$PID_FILE" ] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null; then
-  echo "Qwen Studio is already running (PID $(cat "$PID_FILE")). Use scripts/stop.sh first."
+  echo "Oikentic is already running (PID $(cat "$PID_FILE")). Use scripts/stop.sh first."
   exit 0
 fi
 
-echo "Starting Qwen Studio on http://$BIND:$APP_PORT ..."
+echo "Starting Oikentic on http://$BIND:$APP_PORT ..."
 nohup "$PY" -m uvicorn backend.app:app --host "$BIND" --port "$APP_PORT" >> "$LOG_FILE" 2>&1 &
 echo $! > "$PID_FILE"
 

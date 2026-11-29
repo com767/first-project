@@ -1,4 +1,4 @@
-# دليل تثبيت Linux — Qwen Studio
+# دليل تثبيت Linux — Oikentic
 
 هذا الدليل يشرح التثبيت من الصفر على لينكس (أو macOS) بدون Docker، مع النموذج المحلي
 Qwen2.5-Coder-14B-Instruct. للنشر بالإنتاج مع Docker وgVisor راجع `README.md` و`docs/RUNBOOK.md`.
@@ -13,8 +13,8 @@ Qwen2.5-Coder-14B-Instruct. للنشر بالإنتاج مع Docker وgVisor ر�
 ## 2) التثبيت بخطوة واحدة
 
 ```bash
-cd qwen-studio
-# بعد git clone سيكون المجلد qwen-studio؛ وبعد فك ضغط qwen_studio_v0.7.2.zip سيكون qwen_studio
+cd oikentic
+# بعد git clone سيكون المجلد oikentic؛ وبعد فك ضغط oikentic_v0.7.2.zip سيكون oikentic
 bash scripts/install.sh --with-model --cuda   # جهاز NVIDIA: نسخة CUDA من torch + فحص حقيقي
 # أو:
 bash scripts/install.sh --with-model --cpu    # بدون كرت شاشة: نسخة CPU من torch
@@ -122,16 +122,16 @@ bash scripts/check_requirements.sh
 ## 7) تشغيله كخدمة (systemd — اختياري)
 
 ```ini
-# /etc/systemd/system/qwen-studio.service
+# /etc/systemd/system/oikentic.service
 [Unit]
-Description=Qwen Studio
+Description=Oikentic
 After=network.target
 
 [Service]
-WorkingDirectory=/opt/qwen-studio
+WorkingDirectory=/opt/oikentic
 User=qwen
 Environment=APP_ENV=development
-ExecStart=/opt/qwen-studio/.venv/bin/python -m uvicorn backend.app:app --host 127.0.0.1 --port 8080
+ExecStart=/opt/oikentic/.venv/bin/python -m uvicorn backend.app:app --host 127.0.0.1 --port 8080
 Restart=on-failure
 
 [Install]

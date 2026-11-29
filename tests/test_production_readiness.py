@@ -213,7 +213,7 @@ def test_rate_limit_cleanup_removes_empty_and_expired_keys_at_most_once_per_minu
 
 def test_proxy_headers_are_trusted_only_from_configured_docker_range():
     dockerfile = (app_module.Path(__file__).resolve().parents[1] / "Dockerfile").read_text(encoding="utf-8")
-    nginx = (app_module.Path(__file__).resolve().parents[1] / "deploy" / "nginx-qwen-studio.conf").read_text(encoding="utf-8")
+    nginx = (app_module.Path(__file__).resolve().parents[1] / "deploy" / "nginx-oikentic.conf").read_text(encoding="utf-8")
     assert "${FORWARDED_ALLOW_IPS:-172.28.0.1}" in dockerfile
     assert "--forwarded-allow-ips \"*\"" not in dockerfile
     assert nginx.count("proxy_set_header X-Forwarded-For $remote_addr;") == 3
@@ -273,7 +273,7 @@ def test_forwarded_header_diagnostic_warns_after_more_than_20_unapplied_headers(
         app_module._FORWARDED_HEADERS_NOT_APPLIED.clear()
         app_module._FORWARDED_DIAGNOSTIC_WARNING_AT = 0.0
     scope = {"client": ("172.28.0.1", 50000)}
-    with caplog.at_level(logging.WARNING, logger="qwen_studio.proxy_headers"):
+    with caplog.at_level(logging.WARNING, logger="oikentic.proxy_headers"):
         for index in range(21):
             app_module._record_forwarded_headers_not_applied(
                 scope, "198.51.100.42", now=1000.0 + index / 100

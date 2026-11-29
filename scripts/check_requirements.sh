@@ -1,5 +1,5 @@
 #!/bin/bash
-# Pre-flight check: everything needed to run Qwen Studio on this machine.
+# Pre-flight check: everything needed to run Oikentic on this machine.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 FAIL=0

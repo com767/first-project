@@ -1,4 +1,4 @@
-# دليل تشغيل GPU — Qwen Studio
+# دليل تشغيل GPU — Oikentic
 
 تشغيل Qwen2.5-Coder-14B-Instruct على كرت NVIDIA محليًا. كل ما يلي يعمل بدون أي
 إنترنت بعد وضع الأوزان مرة واحدة.

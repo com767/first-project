@@ -7,11 +7,11 @@ ROOT=Path(__file__).resolve().parents[1]
 def audit(root=ROOT):
     errors=[]
     app=(root/'backend/app.py').read_text(); readme=(root/'README.md').read_text(); change=(root/'CHANGELOG.md').read_text(); val=(root/'VALIDATION.md').read_text(); prod=(root/'PRODUCTION_READINESS.md').read_text()
-    versions=re.findall(r'FastAPI\(title="Qwen Studio", version="([\d.]+)"',app)
+    versions=re.findall(r'FastAPI\(title="Oikentic", version="([\d.]+)"',app)
     health=re.findall(r'"version":\s*"([\d.]+)"',app)
     changelog=re.search(r'^##\s+([\d.]+)',change,re.M)
     docs=[]
-    for label,text in [('CHANGELOG',changelog.group(1) if changelog else ''),('VALIDATION',re.search(r'Qwen Studio\s+([\d.]+)',val).group(1) if re.search(r'Qwen Studio\s+([\d.]+)',val) else ''),('README',re.search(r'Qwen Studio\s+v?([\d.]+)',readme).group(1) if re.search(r'Qwen Studio\s+v?([\d.]+)',readme) else '')]: docs.append((label,text))
+    for label,text in [('CHANGELOG',changelog.group(1) if changelog else ''),('VALIDATION',re.search(r'Oikentic\s+([\d.]+)',val).group(1) if re.search(r'Oikentic\s+([\d.]+)',val) else ''),('README',re.search(r'Oikentic\s+v?([\d.]+)',readme).group(1) if re.search(r'Oikentic\s+v?([\d.]+)',readme) else '')]: docs.append((label,text))
     expected=versions[0] if versions else ''
     if not expected or health[:1]!=[expected]: errors.append('backend FastAPI and /health versions differ')
     for label,v in docs:

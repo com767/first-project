@@ -1,4 +1,4 @@
-"""Qwen Studio local inference: run the bundled model weights on this host.
+"""Oikentic local inference: run the bundled model weights on this host.
 
 The module exposes a small OpenAI-compatible HTTP server (see `server.py`) backed by
 Hugging Face `transformers`, so `backend.agent` keeps talking to a standard

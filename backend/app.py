@@ -62,7 +62,7 @@ async def lifespan(application: FastAPI):
     yield
 
 
-app = FastAPI(title="Qwen Studio", version="0.7.2", lifespan=lifespan)
+app = FastAPI(title="Oikentic", version="0.7.2", lifespan=lifespan)
 # 0 = unlimited concurrency: keep a generous safety ceiling instead of a hard cap.
 CHAT_EXECUTION_SLOTS = threading.BoundedSemaphore(MAX_CONCURRENT_CHATS if MAX_CONCURRENT_CHATS > 0 else 256)
 agent = CodingAgent()
@@ -76,9 +76,9 @@ _last_rate_cleanup = 0.0
 _FORWARDED_HEADERS_NOT_APPLIED: deque[float] = deque()
 _FORWARDED_DIAGNOSTIC_WARNING_AT = 0.0
 _FORWARDED_DIAGNOSTIC_LOCK = threading.Lock()
-logger = logging.getLogger("qwen_studio.proxy_headers")
+logger = logging.getLogger("oikentic.proxy_headers")
 
-# Qwen Studio is a single-user local workspace without accounts, logins or session
+# Oikentic is a single-user local workspace without accounts, logins or session
 # cookies. HSTS is only advertised when the configured public origin is HTTPS.
 TLS_PUBLIC_ORIGIN = PUBLIC_BASE_URL.lower().startswith("https")
 
@@ -456,7 +456,7 @@ def home():
 
 @app.get("/health")
 async def health():
-    return {"status": "ok", "service": "qwen-studio", "version": "0.7.2"}
+    return {"status": "ok", "service": "oikentic", "version": "0.7.2"}
 
 
 @app.get("/api/usage")

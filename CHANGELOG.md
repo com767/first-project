@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.7.2 — Local model manager, UI design pass, GPU/CUDA install path, Docker model-extra dependencies, documentation accuracy
+- **Rebrand to Oikentic:** the studio is now branded **Oikentic** — new logo assets (`frontend/brand/`, `docs/brand/`), favicon, UI header, release archive name (`oikentic_v0.7.2.zip`), documentation and five fresh screenshots. The engine still runs the open-weights `Qwen2.5-Coder-14B-Instruct` model and the non-affiliation notice keeps its substance (see `NOTICE`). Legacy data-continuity identifiers are intentionally untouched (`qwen_studio.sqlite3`, `.qwen-project.json`, docker volume/network and sandbox image names) so existing workspaces keep working. No functional changes; the full release gate was re-run.
 - **UI design pass (CSS only):** a second-pass polish of the graphite theme with zero
   HTML/JS/behaviour changes — a spacing/elevation rhythm (panel radius/shadow scale,
   deeper app background, layered panel/panel-deep surfaces), refined interactive states

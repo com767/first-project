@@ -18,7 +18,7 @@ SANDBOX_ALLOW_NETWORK_INSTALL = os.getenv("SANDBOX_ALLOW_NETWORK_INSTALL", "fals
 SANDBOX_NPM_REGISTRY_URL = os.getenv("SANDBOX_NPM_REGISTRY_URL", "").strip().rstrip("/")
 if APP_ENV not in {"development", "test", "production"}:
     raise RuntimeError("APP_ENV must be development, test, or production.")
-# Qwen Studio is a single-user local workspace: there are no accounts, no logins and
+# Oikentic is a single-user local workspace: there are no accounts, no logins and
 # no session cookies. The app binds to loopback unless the operator explicitly opts in
 # to remote access with ALLOW_REMOTE_ACCESS=true (which still requires a TLS proxy).
 ALLOW_REMOTE_ACCESS = os.getenv("ALLOW_REMOTE_ACCESS", "false").lower() == "true"
@@ -92,7 +92,7 @@ def warn_if_shared_origin_parent_domain() -> bool:
     if APP_ENV == "production" and origins_share_parent_domain(
         PUBLIC_BASE_URL, PREVIEW_BASE_URL, PUBLISH_BASE_URL
     ):
-        logging.getLogger("qwen_studio.security").warning(
+        logging.getLogger("oikentic.security").warning(
             "PUBLIC_BASE_URL, PREVIEW_BASE_URL and PUBLISH_BASE_URL share the same registrable parent domain; "
             "use a separate registered domain for previews and published sites so generated project code "
             "cannot share the application origin."
@@ -130,7 +130,7 @@ def validate_runtime_config() -> None:
         raise RuntimeError("MAX_CONCURRENT_CHATS must be 0 (unlimited) or between 1 and 256.")
     if APP_BIND_ADDRESS not in {"127.0.0.1", "localhost", "::1"} and not ALLOW_REMOTE_ACCESS:
         raise RuntimeError(
-            "Qwen Studio is a single-user local workspace and binds to loopback by default. "
+            "Oikentic is a single-user local workspace and binds to loopback by default. "
             "To listen on a non-loopback address set ALLOW_REMOTE_ACCESS=true and put a "
             "TLS-authenticating reverse proxy in front of the app."
         )

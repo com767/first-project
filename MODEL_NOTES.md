@@ -10,7 +10,7 @@ Observed facts from the official `Qwen/Qwen2.5-Coder-14B-Instruct` repository me
 - Model README states its implementation is available in current Hugging Face Transformers and recommends vLLM for deployment
 - Model README states Apache-2.0 licensing
 
-Qwen Studio uses an application-level OpenAI-compatible tool interface. It does not modify
+Oikentic uses an application-level OpenAI-compatible tool interface. It does not modify
 weights, tokenizer files, architecture, training data, or model behavior internally.
 
 The uploaded metadata files are not model weight shards and are not sufficient by themselves
@@ -18,7 +18,7 @@ to run inference. An inference server and the actual model weights must be provi
 
 ## Local weights mode (added in 0.7.1)
 
-Qwen Studio can now host the weights itself. With `LOCAL_INFERENCE=true` the backend
+Oikentic can now host the weights itself. With `LOCAL_INFERENCE=true` the backend
 starts `inference/server.py`: a loopback-only OpenAI-compatible service backed by
 Hugging Face `transformers` that loads the safetensors shards from
 `models/<LOCAL_MODEL_NAME>/` with `local_files_only=True`. The existing gateway in

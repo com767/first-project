@@ -1,4 +1,4 @@
-# Validation report — Qwen Studio 0.7.2 (pre-release verification round)
+# Validation report — Oikentic 0.7.2 (pre-release verification round)
 
 Latest round: the full pre-release audit (bottom section). Earlier rounds below are kept
 for the record. Every result is from a real execution in this environment; items that

@@ -1,10 +1,10 @@
 # Licenses & Attribution
 
-This document records the licenses of everything shipped in or used by Qwen Studio.
+This document records the licenses of everything shipped in or used by Oikentic.
 It is an informational summary, **not legal advice** — verify each component's license
 text in the upstream repository before redistributing.
 
-## 1) Qwen Studio application code
+## 1) Oikentic application code
 
 - License: **MIT** — see `LICENSE` in the project root.
 - The studio code is an **independent product** — it is not affiliated with,

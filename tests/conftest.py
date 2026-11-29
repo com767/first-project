@@ -27,7 +27,7 @@ def pytest_configure(config):
         # The built-in tmpdir plugin normally registers this before conftest hooks.
         from _pytest.tmpdir import TempPathFactory
         factory = TempPathFactory.from_config(config, _ispytest=True)
-    _SESSION_RUNTIME_ROOT = factory.mktemp("qwen-studio-runtime")
+    _SESSION_RUNTIME_ROOT = factory.mktemp("oikentic-runtime")
     workspace = _SESSION_RUNTIME_ROOT / "workspace"
     publish = _SESSION_RUNTIME_ROOT / "published"
     workspace.mkdir(parents=True, exist_ok=True)

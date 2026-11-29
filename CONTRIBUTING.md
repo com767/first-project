@@ -1,4 +1,4 @@
-# Contributing to Qwen Studio
+# Contributing to Oikentic
 
 Thanks for considering a contribution. This project is a self-hosted coding-agent workspace; changes that affect authentication, project isolation, model tool calls, execution, preview, or publishing require particular care.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Operator-run smoke test for a live Qwen Studio deployment (stdlib only).
+"""Operator-run smoke test for a live Oikentic deployment (stdlib only).
 
-Qwen Studio is a single-user local workspace: there are no accounts, logins or
+Oikentic is a single-user local workspace: there are no accounts, logins or
 session cookies, so this script verifies that the API and workspace flows work
 directly without any authentication step.
 """
@@ -314,7 +314,7 @@ class SmokeRunner:
         project_id = self._create_project("smoke-test-npm-no-lockfile")
         marker = "QWEN_STUDIO_NPM_SMOKE_OK"
         package_json = {
-            "name": "qwen-studio-smoke-npm",
+            "name": "oikentic-smoke-npm",
             "version": "1.0.0",
             "private": True,
             "dependencies": {"is-number": "7.0.0"},
@@ -410,14 +410,14 @@ class SmokeRunner:
 
 def expected_release_version() -> str:
     app_py = (REPO_ROOT / "backend" / "app.py").read_text(encoding="utf-8")
-    match = re.search(r'FastAPI\(title="Qwen Studio", version="([\d.]+)"', app_py)
+    match = re.search(r'FastAPI\(title="Oikentic", version="([\d.]+)"', app_py)
     if not match:
         raise SmokeFailure("backend/app.py does not declare a release version")
     return match.group(1)
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Run deployment smoke tests against a live Qwen Studio instance.")
+    parser = argparse.ArgumentParser(description="Run deployment smoke tests against a live Oikentic instance.")
     parser.add_argument("--app-url", required=True, help="Studio origin, e.g. http://127.0.0.1:8080 or https://studio.example.com")
     parser.add_argument("--preview-domain", required=True, help="Bare preview wildcard domain, e.g. preview.example.com")
     parser.add_argument("--publish-domain", required=True, help="Bare publish wildcard domain, e.g. sites.example.com")

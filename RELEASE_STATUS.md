@@ -1,4 +1,4 @@
-# Release status — Qwen Studio 0.7.2 (single-user local workspace)
+# Release status — Oikentic 0.7.2 (single-user local workspace)
 
 ## What this release is
 
